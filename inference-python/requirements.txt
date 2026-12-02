@@ -1,0 +1,13 @@
+fastapi==0.116.1
+uvicorn[standard]==0.35.0
+python-multipart==0.0.30
+numpy==2.3.2
+pandas==2.3.1
+nibabel==5.3.2
+scipy==1.16.0
+statsmodels==0.14.5
+scikit-learn==1.7.1
+joblib==1.5.1
+openpyxl==3.1.5
+torch==2.7.1
+torch-geometric==2.6.1

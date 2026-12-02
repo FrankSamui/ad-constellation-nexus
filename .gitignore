@@ -1,0 +1,72 @@
+# IDE and editor files
+.idea/
+/.vscode/
+*.iml
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Java build outputs
+/backend-java/target/
+
+# Frontend dependencies and build outputs
+/frontend-vue/node_modules/
+/frontend-vue/dist/
+
+# Python environments and caches
+/inference-python/.venv/
+**/__pycache__/
+*.py[cod]
+
+# Local environment files and secrets
+/.env
+/.env.prod
+/.env.local
+/.env.*.local
+*.pem
+*.key
+
+# Model files
+/inference-python/models/*
+!/inference-python/models/.gitkeep
+!/inference-python/models/README.md
+
+# Local test datasets
+/local-test-data/
+
+# Runtime MRI data
+/storage/mri/*
+!/storage/mri/.gitkeep
+
+# Generated reports
+/storage/reports/*
+!/storage/reports/.gitkeep
+
+# Prediction outputs
+/storage/predictions/*
+!/storage/predictions/.gitkeep
+
+# Report snapshots
+/storage/report-snapshots/*
+!/storage/report-snapshots/.gitkeep
+
+# Temporary uploads
+/storage/uploads/
+
+# Font binaries
+/frontend-vue/public/fonts/*
+!/frontend-vue/public/fonts/.gitkeep
+!/frontend-vue/public/fonts/README.md
+
+# Production runtime data
+/data/
+/backups/
+/mysql/
+# Local credentials
+/safe/
+
+/ad-constellation-nexus-main/
