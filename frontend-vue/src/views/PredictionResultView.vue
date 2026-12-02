@@ -12,7 +12,7 @@
       <div class="panel-body task-progress">
         <el-progress v-if="Number(task.progress || 0) > 0" type="dashboard" :percentage="task.progress || 0"/>
         <span v-else class="task-loading-spinner" aria-hidden="true"></span>
-        <div><h3>{{ task.progress_message || t('正在准备分析') }}</h3></div>
+        <div><h3>{{ predictionProgressLabel(task.progress_message) || t('正在准备分析') }}</h3></div>
       </div>
     </div>
     <template v-if="task.status==='SUCCEEDED'">
@@ -74,7 +74,7 @@ import MriViewer from '@/components/MriViewer.vue'
 import AttributionBarChart from '@/components/AttributionBarChart.vue'
 import AiDoctorPanel from '@/components/AiDoctorPanel.vue'
 import { useAuthStore } from '@/stores/auth'
-import { formatDate, formatDateTime, patientDisplayName, predictionStatusLabel } from '@/utils/format'
+import { predictionProgressLabel, formatDate, formatDateTime, patientDisplayName, predictionStatusLabel } from '@/utils/format'
 import { confidenceLevel, formatConfidence } from '@/utils/confidence'
 import { attributionValue, formatPerMille, tabFeatureAttributionItems } from '@/utils/attribution'
 import { hydrateClusters, hydrateVisualization } from '@/utils/visualization'

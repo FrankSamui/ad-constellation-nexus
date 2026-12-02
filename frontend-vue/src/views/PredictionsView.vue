@@ -18,7 +18,7 @@
         <el-table-column :label="t('MRI 日期')" width="125"><template #default="scope">{{ formatDate(scope.row.exam_date) }}</template></el-table-column>
         <el-table-column prop="model_name" :label="t('模型')" min-width="180" show-overflow-tooltip />
         <el-table-column :label="t('状态')" width="120"><template #default="scope"><span :class="['status-dot', String(scope.row.status).toLowerCase()]"></span>{{ predictionStatusLabel(scope.row.status) }}</template></el-table-column>
-        <el-table-column :label="t('进度')" width="210"><template #default="scope"><el-progress :percentage="scope.row.progress || 0" :status="['FAILED','TIMEOUT'].includes(scope.row.status)?'exception':scope.row.status==='SUCCEEDED'?'success':''" /><div class="progress-message">{{ scope.row.progress_message || '-' }}</div></template></el-table-column>
+        <el-table-column :label="t('进度')" width="210"><template #default="scope"><el-progress :percentage="scope.row.progress || 0" :status="['FAILED','TIMEOUT'].includes(scope.row.status)?'exception':scope.row.status==='SUCCEEDED'?'success':''" /><div class="progress-message">{{ predictionProgressLabel(scope.row.progress_message) || '-' }}</div></template></el-table-column>
         <el-table-column prop="duration_ms" :label="t('耗时（ms）')" width="110" />
         <el-table-column :label="t('创建时间')" width="175"><template #default="scope">{{ formatDateTime(scope.row.created_at) }}</template></el-table-column>
         <el-table-column :label="t('操作')" width="230" fixed="right"><template #default="scope">
@@ -39,7 +39,7 @@ import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import api, { apiData } from '@/api/client'
 import { useAuthStore } from '@/stores/auth'
-import { formatDate, formatDateTime, patientDisplayName, predictionStatusLabel } from '@/utils/format'
+import { predictionProgressLabel, formatDate, formatDateTime, patientDisplayName, predictionStatusLabel } from '@/utils/format'
 
 const router = useRouter()
 const auth = useAuthStore()

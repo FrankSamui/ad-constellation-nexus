@@ -64,6 +64,14 @@ const MRI_STATUS = {
   UPLOADING: '上传中', VALIDATING: '检查中', READY: '可用', VALIDATION_FAILED: '校验失败',
 }
 
+export function predictionProgressLabel(message) {
+  const value = String(message || '')
+  const progress = value.match(/^(.+?)（([^）]+)）$/)
+  if (!progress) return t(value)
+  const label = t(progress[1])
+  return label === progress[1] ? value : `${label} (${progress[2]})`
+}
+
 export function predictionStatusLabel(value) {
   return t(PREDICTION_STATUS[value] || String(value || '-'))
 }
