@@ -25,7 +25,20 @@ docker compose up --build -d
 docker compose ps
 ```
 
-Open `http://localhost:5173` and sign in with the administrator username and password from `.env`. Choose **English** or **简体中文** on the sign-in screen or in the application header. English is selected on first visit, and subsequent visits use the browser’s saved preference.
+Open `http://localhost:5173` and sign in as `admin` using the password from `.env`. Set `ADNC_ADMIN_USERNAME` in `.env` to choose a different username before first startup. Choose **English** or **简体中文** on the sign-in screen or in the application header. English is selected on first visit, and subsequent visits use the browser’s saved preference.
+
+### Deploy on a server
+
+Use the same Compose file and set the host port and storage paths in your environment file. For an existing installation, reuse the paths that contain its database and records. The following example uses the previous production layout.
+
+```dotenv
+ADNC_HTTP_PORT=80
+ADNC_MYSQL_DATA=/data/adnc/mysql
+ADNC_MODELS_DIR=/data/adnc/models
+ADNC_STORAGE_DIR=/data/adnc/storage
+```
+
+Set `ADNC_CORS_ALLOWED_ORIGINS` and `ADNC_PYTHON_CORS_ORIGINS` to the deployment origin. Run `docker compose up --build -d` with `.env`, or `docker compose --env-file .env.prod up --build -d` to use an existing production environment file with these settings.
 
 ## Analyze a case
 
@@ -53,4 +66,3 @@ Run each service in a separate terminal.
 The web application runs on port 5173 and proxies API requests to port 8080. The inference service listens on port 8000 and exposes a health endpoint at `/health`. Use `docker compose logs --tail=100 backend inference` to diagnose an unavailable service in Compose.
 
 Nexus is intended for research and analytical assistance. Clinical diagnosis requires independent evaluation.
-
